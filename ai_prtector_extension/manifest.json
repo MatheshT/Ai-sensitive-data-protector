@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "AI Protector",
+  "version": "1.0.0",
+  "description": "Redacts sensitive information before content is sent to AI chat tools.",
+  "permissions": ["activeTab", "scripting", "storage", "downloads", "tabs"],
+  "host_permissions": [
+    "https://chat.openai.com/*",
+    "https://chatgpt.com/*",
+    "https://copilot.microsoft.com/*",
+    "https://claude.ai/*",
+    "https://www.perplexity.ai/*",
+    "https://gemini.google.com/*",
+    "https://bard.google.com/*",
+    "https://github.com/copilot/*"
+  ],
+  "action": {
+    "default_title": "AI Protector",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://claude.ai/*",
+        "https://www.perplexity.ai/*",
+        "https://gemini.google.com/*",
+        "https://bard.google.com/*",
+        "https://github.com/copilot/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

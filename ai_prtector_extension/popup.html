@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Protector</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="popup">
+      <h1>AI Protector Pro</h1>
+      <p>Protect prompts, redact sensitive text, and mask private regions directly inside images before sharing with AI tools.</p>
+
+      <div class="section-title">Quick actions</div>
+      <button id="protectButton">Protect current prompt</button>
+      <button id="redactSelectionButton">Redact selected text</button>
+      <button id="protectAllButton">Protect all prompts</button>
+      <button id="toggleMaskButton">Toggle image masking</button>
+      <button id="removeMaskButton">Remove last mask</button>
+      <button id="clearMasksButton">Clear all masks</button>
+      <button id="exportScreenshotButton">Export masked screenshot</button>
+
+      <div class="section-title">Advanced settings</div>
+      <label class="toggle-row">
+        <input id="autoProtect" type="checkbox" checked />
+        <span>Auto-protect as I type</span>
+      </label>
+      <label class="toggle-row">
+        <input id="imageMasking" type="checkbox" checked />
+        <span>Enable image masking mode</span>
+      </label>
+
+      <label class="field-label" for="customTerms">Custom sensitive terms</label>
+      <textarea id="customTerms" rows="4" placeholder="Enter one term per line"></textarea>
+
+      <button id="saveSettingsButton">Save settings</button>
+      <div id="status" class="status">Professional protection is ready.</div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
